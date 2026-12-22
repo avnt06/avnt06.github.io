@@ -2464,7 +2464,7 @@
           <h1>Avneet Singh</h1>
           <p class="hero-tagline">Blue-team analyst in training, learning by building.</p>
           <p class="hero-lead">
-            Second-year cybersecurity student at Chandigarh University focused on SOC operations, threat intelligence, and digital forensics. Hands-on with Splunk, ELK, Wireshark, MITRE ATT&amp;CK, and Python — seeking a remote SOC or analyst internship with immediate availability.
+            Cybersecurity student at Chandigarh University focused on SOC operations, threat intelligence, and DFIR. Open to remote internships.
           </p>
 
           <div class="hero-cta">
@@ -2541,7 +2541,7 @@
           <div>
             <h2>Incident investigations</h2>
             <p>
-              Step-by-step replays from training-lab reports in my <a href="https://github.com/avnt06/Incident_Journal" target="_blank" rel="noopener">Incident Journal</a>. Pick a case, step through the kill chain, and toggle between raw analyst notes and a plain-English summary.
+              Replays from my <a href="https://github.com/avnt06/Incident_Journal" target="_blank" rel="noopener">Incident Journal</a>. Step through each kill chain or switch to summary view.
             </p>
           </div>
         </div>
@@ -2588,7 +2588,7 @@
           <div class="section-index"><strong>02</strong>Builds</div>
           <div>
             <h2>Selected projects</h2>
-            <p>Tools and experiments built to replace manual analyst tasks and understand attack chains from the inside out.</p>
+            <p>Tools built for faster triage and attack-chain detection.</p>
           </div>
         </div>
 
@@ -2603,7 +2603,7 @@
                 </div>
                 <h3>Threat Inspector</h3>
                 <p class="project-desc">
-                  Looking up CVEs by hand across browser tabs slows triage down. Threat Inspector queries the National Vulnerability Database (NVD) REST API from the command line and parses JSON responses into structured severity, CVSS, date, and reference blocks — built with modular Python so new feeds can plug in cleanly.
+                  Modular Python CLI that queries NVD API v2 and formats CVSS, severity, and references directly in the terminal.
                 </p>
                 <ul class="project-stack" aria-label="Technologies used">
                   <li>Python</li>
@@ -2632,21 +2632,21 @@
             </div>
 
             <div class="pipeline" data-pipeline="ti">
-              <button class="pipe-btn" type="button" aria-pressed="true" data-detail="CLI accepts a target keyword (product, vendor, or CVE ID) plus a result limit before building request parameters.">
+              <button class="pipe-btn" type="button" aria-pressed="true" data-detail="Accepts a product, vendor, or CVE keyword plus a result limit.">
                 <span>01 / Input</span><strong>Keyword</strong>
               </button>
-              <button class="pipe-btn" type="button" aria-pressed="false" data-detail="Queries the NVD REST API over HTTPS and validates response status and payload structure cleanly.">
+              <button class="pipe-btn" type="button" aria-pressed="false" data-detail="Queries NVD API v2 over HTTPS and validates the response.">
                 <span>02 / Fetch</span><strong>NVD API</strong>
               </button>
-              <button class="pipe-btn" type="button" aria-pressed="false" data-detail="Extracts CVE ID, CVSS v3.1 base score, severity label, published timestamp, description, and reference URLs in reusable modules.">
+              <button class="pipe-btn" type="button" aria-pressed="false" data-detail="Extracts CVE ID, CVSS v3.1 score, severity, date, and reference URLs.">
                 <span>03 / Transform</span><strong>Parse JSON</strong>
               </button>
-              <button class="pipe-btn" type="button" aria-pressed="false" data-detail="Prints structured, scannable vulnerability summaries directly in the terminal to speed up SOC triage.">
+              <button class="pipe-btn" type="button" aria-pressed="false" data-detail="Prints structured vulnerability summaries for quick SOC triage.">
                 <span>04 / Output</span><strong>Report</strong>
               </button>
             </div>
             <div class="pipe-detail">
-              <span id="pipe-text-ti">CLI accepts a target keyword (product, vendor, or CVE ID) plus a result limit before building request parameters.</span>
+              <span id="pipe-text-ti">Accepts a product, vendor, or CVE keyword plus a result limit.</span>
               <span class="mono" style="font-size:0.72rem;color:var(--ink-faint)">Click any stage</span>
             </div>
           </article>
@@ -2661,7 +2661,7 @@
                 </div>
                 <h3>ML-Based Multi-Stage Attack Detection</h3>
                 <p class="project-desc">
-                  Single alerts often miss slow, chained intrusions. In this project, I simulated system activity data, preprocessed and engineered behavioral features with pandas, trained a Random Forest classifier in scikit-learn, and evaluated multi-stage attack detection using standard classification metrics and feature importance.
+                  Random Forest classifier trained on simulated activity sequences to catch chained intrusions missed by single alerts.
                 </p>
                 <ul class="project-stack" aria-label="Technologies used">
                   <li>Python</li>
@@ -2686,32 +2686,32 @@
                   </div>
                 </div>
                 <div class="ml-bars" id="ml-bars" aria-live="polite"></div>
-                <p class="ml-note">Illustrative visualization of how combined behavioral features separate chained activity from isolated events (not measured benchmark scores).</p>
+                <p class="ml-note">Illustrative profile — not measured benchmark scores.</p>
               </div>
             </div>
 
             <div class="pipeline" data-pipeline="ml">
-              <button class="pipe-btn" type="button" aria-pressed="true" data-detail="Generates synthetic system-activity sequences representing normal operation and staged suspicious behavior.">
+              <button class="pipe-btn" type="button" aria-pressed="true" data-detail="Generates synthetic sequences for normal and staged attack activity.">
                 <span>01 / Data</span><strong>Simulate</strong>
               </button>
-              <button class="pipe-btn" type="button" aria-pressed="false" data-detail="Applies rule-based labels and cleans missing or inconsistent fields while preparing behavioral features in pandas.">
+              <button class="pipe-btn" type="button" aria-pressed="false" data-detail="Cleans fields, applies rule-based labels, and engineers features in pandas.">
                 <span>02 / Prep</span><strong>Label &amp; Engineer</strong>
               </button>
-              <button class="pipe-btn" type="button" aria-pressed="false" data-detail="Fits a Random Forest ensemble classifier on training splits to capture non-linear combinations of stage indicators.">
+              <button class="pipe-btn" type="button" aria-pressed="false" data-detail="Trains a Random Forest classifier to detect combined stage indicators.">
                 <span>03 / Model</span><strong>Train</strong>
               </button>
-              <button class="pipe-btn" type="button" aria-pressed="false" data-detail="Reviews accuracy, precision/recall, confusion matrix, and feature importance to inspect which signals drove predictions.">
+              <button class="pipe-btn" type="button" aria-pressed="false" data-detail="Checks accuracy, precision/recall, confusion matrix, and feature importance.">
                 <span>04 / Check</span><strong>Evaluate</strong>
               </button>
             </div>
             <div class="pipe-detail">
-              <span id="pipe-text-ml">Generates synthetic system-activity sequences representing normal operation and staged suspicious behavior.</span>
+              <span id="pipe-text-ml">Generates synthetic sequences for normal and staged attack activity.</span>
               <span class="mono" style="font-size:0.72rem;color:var(--ink-faint)">Click any stage</span>
             </div>
           </article>
 
           <div class="journal-strip reveal">
-            <p><strong>Also documented:</strong> Ongoing lab write-ups covering methodology, PCAP/log triage, tools, and lessons learned in my <strong>Incident Journal</strong>.</p>
+            <p><strong>Incident Journal:</strong> Lab write-ups covering PCAP/log triage and methodology.</p>
             <a class="btn btn-secondary" href="https://github.com/avnt06/Incident_Journal" target="_blank" rel="noopener">Browse Incident Journal ↗</a>
           </div>
         </div>
@@ -3612,15 +3612,16 @@
       const skillCloudEl = document.getElementById('skill-cloud');
       const skillSearchEl = document.getElementById('skill-search');
       const evidenceBar = document.getElementById('evidence-bar');
-      let skillCat = 'All';
+      const skillCategories = Object.keys(SKILL_DATA);
+      let skillCat = skillCategories[0];
       let selectedSkill = null;
 
-      ['All', ...Object.keys(SKILL_DATA)].forEach(cat => {
+      skillCategories.forEach((cat, idx) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'filter-pill';
         b.textContent = cat;
-        b.setAttribute('aria-pressed', String(cat === 'All'));
+        b.setAttribute('aria-pressed', String(idx === 0));
         b.addEventListener('click', () => {
           skillCat = cat;
           [...skillFiltersEl.children].forEach(x => x.setAttribute('aria-pressed', String(x.textContent === cat)));
@@ -3631,7 +3632,7 @@
 
       function renderSkills() {
         const q = skillSearchEl.value.trim().toLowerCase();
-        const items = skillCat === 'All'
+        const items = q
           ? Object.values(SKILL_DATA).flat()
           : SKILL_DATA[skillCat];
         const filtered = items.filter(s => s.toLowerCase().includes(q));
