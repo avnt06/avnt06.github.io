@@ -32,18 +32,18 @@
     /* ---------- Design Tokens: Archival Editorial Dossier ---------- */
     :root {
       color-scheme: light;
-      --bg: #f7f8fa;
-      --bg-alt: #eef1f6;
-      --surface: #ffffff;
-      --surface-inset: #f1f4f9;
-      --ink: #111827;
-      --ink-soft: #475569;
-      --ink-faint: #64748b;
-      --rule: #e2e8f0;
-      --rule-strong: #cbd5e1;
-      --accent: #1b46b5;
-      --accent-hover: #153791;
-      --accent-soft: rgba(27, 70, 181, 0.09);
+      --bg: #f3f1eb;
+      --bg-alt: #ebe7de;
+      --surface: #fbfaf7;
+      --surface-inset: #eeece5;
+      --ink: #171717;
+      --ink-soft: #4d4b46;
+      --ink-faint: #77736a;
+      --rule: #d8d4c8;
+      --rule-strong: #bbb6a8;
+      --accent: #b53b2b;
+      --accent-hover: #8f2e22;
+      --accent-soft: rgba(181, 59, 43, 0.08);
       --accent-ink: #ffffff;
       --signal: #c2362a;
       --signal-soft: rgba(194, 54, 42, 0.09);
@@ -2364,6 +2364,275 @@
       transform: translate(-50%, 0);
     }
 
+    /* ---------- Refined editorial overrides ---------- */
+    .site-header {
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      border-bottom-color: var(--rule);
+    }
+
+    .nav-inner {
+      height: 4.1rem;
+    }
+
+    .brand-name {
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      gap: 0.05rem;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      border-radius: 0;
+      padding-inline: 0.48rem;
+    }
+
+    .nav-links a[aria-current="true"]::after {
+      left: 0.48rem;
+      right: 0.48rem;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .hero {
+      padding-top: clamp(3.4rem, 7vw, 6rem);
+      padding-bottom: clamp(3.2rem, 6vw, 5.5rem);
+    }
+
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.12fr) minmax(19rem, 0.88fr);
+      gap: clamp(2.5rem, 7vw, 6rem);
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      margin-bottom: 1.35rem;
+      color: var(--accent);
+      letter-spacing: 0.09em;
+    }
+
+    .hero h1 {
+      max-width: 8ch;
+      font-size: clamp(4rem, 8vw, 7.25rem);
+      line-height: 0.84;
+      letter-spacing: -0.065em;
+    }
+
+    .hero-tagline {
+      max-width: 29rem;
+      margin-top: 1.25rem;
+      padding-left: 1rem;
+      border-left: 3px solid var(--accent);
+      font-family: var(--font-sans);
+      font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+      font-style: normal;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+      letter-spacing: -0.025em;
+    }
+
+    .hero-lead {
+      max-width: 48ch;
+      margin-top: 1.15rem;
+      font-size: 1rem;
+    }
+
+    .hero-cta {
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      border-radius: 2px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      box-shadow: none;
+    }
+
+    .hero-links a {
+      border-bottom: 0;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+    }
+
+    .hero-ledger {
+      margin-top: 1.8rem;
+      padding-top: 1.1rem;
+    }
+
+    .ledger-val {
+      font-size: 1.35rem;
+    }
+
+    .term-frame {
+      border-radius: 3px;
+      box-shadow: 0 16px 36px -24px rgba(23, 23, 23, 0.6);
+    }
+
+    .section {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-head {
+      grid-template-columns: 11.5rem minmax(0, 1fr);
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-index {
+      padding-top: 0.45rem;
+    }
+
+    .section-index strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.35rem, 4.2vw, 3.75rem);
+      line-height: 0.98;
+      letter-spacing: -0.048em;
+    }
+
+    .section-head p {
+      max-width: 62ch;
+    }
+
+    .casebook {
+      border: 0;
+      border-top: 3px solid var(--ink);
+      border-radius: 0;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .case-tabs {
+      border-bottom: 1px solid var(--rule);
+      background: transparent;
+    }
+
+    .case-tab {
+      border-right: 1px solid var(--rule);
+    }
+
+    .case-controls,
+    .case-footer,
+    .case-progress-bar {
+      background: transparent;
+    }
+
+    .evidence-pane {
+      border-left: 1px solid var(--rule);
+      border-radius: 0;
+      background: var(--surface-inset);
+    }
+
+    .project-card {
+      border: 0;
+      border-top: 3px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      border-radius: 0;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .project-card h3 {
+      max-width: 17ch;
+      font-size: clamp(1.8rem, 3vw, 2.55rem);
+      line-height: 1.02;
+      letter-spacing: -0.038em;
+    }
+
+    .project-stack li,
+    .skill-chip,
+    .cert-pill {
+      border-radius: 2px;
+    }
+
+    .nvd-sim,
+    .ml-panel {
+      border-radius: 3px;
+    }
+
+    .role-row {
+      border-top: 1px solid var(--rule);
+    }
+
+    .role-row:first-child {
+      border-top: 0;
+    }
+
+    .contact-band {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .contact-band h2,
+    .contact-band h2 em {
+      color: var(--bg);
+    }
+
+    .contact-lead {
+      color: color-mix(in srgb, var(--bg) 72%, transparent);
+    }
+
+    .contact-card {
+      background: transparent;
+      border-color: color-mix(in srgb, var(--bg) 22%, transparent);
+      box-shadow: none;
+    }
+
+    .contact-row {
+      border-bottom-color: color-mix(in srgb, var(--bg) 16%, transparent);
+    }
+
+    .contact-row dt,
+    .contact-row dd {
+      color: var(--bg);
+    }
+
+    .mini-copy {
+      color: var(--bg);
+      background: transparent;
+      border-color: color-mix(in srgb, var(--bg) 22%, transparent);
+    }
+
+    @media (max-width: 940px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .hero h1 {
+        max-width: none;
+        font-size: clamp(3.8rem, 13vw, 6.5rem);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .section-head {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+
+      .section-index {
+        padding: 0;
+      }
+
+      .hero h1 {
+        font-size: clamp(3.25rem, 16vw, 5rem);
+      }
+
+      .hero-ledger {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     /* ---------- Print Styles ---------- */
     @media print {
       body::before,
@@ -2460,11 +2729,11 @@
     <section class="hero" id="top">
       <div class="wrap hero-grid">
         <div>
-          <p class="hero-eyebrow">B.E. CSE (Cyber Security) · Punjab, India · Remote Ready</p>
+          <p class="hero-eyebrow">B.E. CSE (Cyber Security) / Punjab, India / Remote ready</p>
           <h1>Avneet Singh</h1>
-          <p class="hero-tagline">Blue-team analyst in training, learning by building.</p>
+          <p class="hero-tagline">I find the signal in noisy systems.</p>
           <p class="hero-lead">
-            Cybersecurity student at Chandigarh University focused on SOC operations, threat intelligence, and DFIR. Open to remote internships.
+            Cybersecurity student at Chandigarh University working across SOC operations, threat intelligence, and digital forensics.
           </p>
 
           <div class="hero-cta">
@@ -2476,7 +2745,7 @@
               </svg>
               <span>Download Résumé</span>
             </a>
-            <a class="btn btn-secondary" href="#investigations">Replay an investigation</a>
+            <a class="btn btn-secondary" href="#investigations">View my investigations</a>
             <button class="btn btn-ghost" type="button" id="copy-email-hero">Copy email</button>
           </div>
 
@@ -2539,7 +2808,7 @@
         <div class="section-head reveal">
           <div class="section-index"><strong>01</strong>Casebook</div>
           <div>
-            <h2>Incident investigations</h2>
+            <h2>What I’ve investigated</h2>
             <p>
               Replays from my <a href="https://github.com/avnt06/Incident_Journal" target="_blank" rel="noopener">Incident Journal</a>. Step through each kill chain or switch to summary view.
             </p>
@@ -2587,8 +2856,8 @@
         <div class="section-head reveal">
           <div class="section-index"><strong>02</strong>Builds</div>
           <div>
-            <h2>Selected projects</h2>
-            <p>Tools built for faster triage and attack-chain detection.</p>
+            <h2>Things I’ve built</h2>
+            <p>Small tools and models aimed at making security work faster and more observable.</p>
           </div>
         </div>
 
@@ -2724,7 +2993,7 @@
         <div class="section-head reveal">
           <div class="section-index"><strong>03</strong>Experience</div>
           <div>
-            <h2>Work &amp; community</h2>
+            <h2>Where I’ve contributed</h2>
             <p>Hands-on roles combining technical support, university cybersecurity initiatives, and visual design.</p>
           </div>
         </div>
